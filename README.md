@@ -41,64 +41,50 @@
 ### Step 14: 
   Stop
 # Program:
+
 #include <stdio.h>
 
-// Function declaration: no parameters and no return value
-void validateDate(void);
+void validateDate();
 
-int main() {
-    // Calling the function
+int main()
+{
     validateDate();
     return 0;
 }
 
-// Function definition
-void validateDate(void) {
-    int day, month, year;
-    int maxDays;
-    int isValid = 1; // Flag: 1 = Valid, 0 = Invalid
+void validateDate()
+{
+    int day, month, year, leap = 0;
 
-    // Read input inside the function since it takes no parameters
-    printf("Enter date (DD MM YYYY): ");
-    if (scanf("%d %d %d", &day, &month, &year) != 3) {
-        printf("Invalid input format.\n");
-        return;
-    }
+    printf("Enter day, month and year: ");
+    scanf("%d %d %d", &day, &month, &year);
 
-    // 1. Validate Year (assuming positive AD years)
-    if (year < 1) {
-        isValid = 0;
-        }
-    // 2. Validate Month
-    else if (month < 1 || month > 12) {
-        isValid = 0;
-    }
-    // 3. Determine maximum days in the given month
-    else {
-        if (month == 2) {
-            // Leap year condition: divisible by 400 OR (divisible by 4 AND not by 100)
-            if ((year % 400 == 0) || (year % 4 == 0 && year % 100 != 0)) {
-                maxDays = 29;
-            } else {
-                maxDays = 28;
-            }
-        } else if (month == 4 || month == 6 || month == 9 || month == 11) {
-            maxDays = 30;
-        } else {
-            maxDays = 31;
-        }
+    if (year % 400 == 0 || (year % 4 == 0 && year % 100 != 0))
+        leap = 1;
 
-        // 4. Validate Day against the maximum days for that month
-        if (day < 1 || day > maxDays) {
-            isValid = 0;
-        }
+    if (year <= 0 || month < 1 || month > 12 || day < 1)
+    {
+        printf("Invalid Date");
     }
-if (isValid) {
-        printf("%02d/%02d/%04d is a VALID date.\n", day, month, year);
-    } else {
-        printf("%02d/%02d/%04d is an INVALID date.\n", day, month, year);
+    else
+    {
+        int days;
+
+        if (month == 2)
+            days = leap ? 29 : 28;
+        else if (month == 4 || month == 6 ||
+                 month == 9 || month == 11)
+            days = 30;
+        else
+            days = 31;
+
+        if (day <= days)
+            printf("Valid Date");
+        else
+            printf("Invalid Date");
     }
 }
+
 # Output:
 Enter date (DD MM YYYY): 29 02 2024
 29/02/2024 is a VALID date.
