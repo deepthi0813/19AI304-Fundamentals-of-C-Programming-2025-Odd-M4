@@ -41,7 +41,67 @@
 ### Step 14: 
   Stop
 # Program:
+#include <stdio.h>
+
+// Function declaration: no parameters and no return value
+void validateDate(void);
+
+int main() {
+    // Calling the function
+    validateDate();
+    return 0;
+}
+
+// Function definition
+void validateDate(void) {
+    int day, month, year;
+    int maxDays;
+    int isValid = 1; // Flag: 1 = Valid, 0 = Invalid
+
+    // Read input inside the function since it takes no parameters
+    printf("Enter date (DD MM YYYY): ");
+    if (scanf("%d %d %d", &day, &month, &year) != 3) {
+        printf("Invalid input format.\n");
+        return;
+    }
+
+    // 1. Validate Year (assuming positive AD years)
+    if (year < 1) {
+        isValid = 0;
+        }
+    // 2. Validate Month
+    else if (month < 1 || month > 12) {
+        isValid = 0;
+    }
+    // 3. Determine maximum days in the given month
+    else {
+        if (month == 2) {
+            // Leap year condition: divisible by 400 OR (divisible by 4 AND not by 100)
+            if ((year % 400 == 0) || (year % 4 == 0 && year % 100 != 0)) {
+                maxDays = 29;
+            } else {
+                maxDays = 28;
+            }
+        } else if (month == 4 || month == 6 || month == 9 || month == 11) {
+            maxDays = 30;
+        } else {
+            maxDays = 31;
+        }
+
+        // 4. Validate Day against the maximum days for that month
+        if (day < 1 || day > maxDays) {
+            isValid = 0;
+        }
+    }
+if (isValid) {
+        printf("%02d/%02d/%04d is a VALID date.\n", day, month, year);
+    } else {
+        printf("%02d/%02d/%04d is an INVALID date.\n", day, month, year);
+    }
+}
 # Output:
+Enter date (DD MM YYYY): 29 02 2024
+29/02/2024 is a VALID date.
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -89,7 +149,55 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+#include <stdio.h>
+
+// Function declarations (prototypes)
+int findMax(int num1, int num2);
+int findMin(int num1, int num2);
+
+int main() {
+    int a, b, max, min;
+
+    // Prompt the user for input
+    printf("Enter two integers separated by a space: ");
+    scanf("%d %d", &a, &b);
+
+    // Call the functions and store their return values
+    max = findMax(a, b);
+    min = findMin(a, b);
+
+    // Display the results
+    printf("Maximum: %d\n", max);
+    printf("Minimum: %d\n", min);
+
+    return 0;
+}
+
+// Function to return the maximum of two numbers
+int findMax(int num1, int num2) {
+    if (num1 > num2) {
+        return num1;
+    } else {
+        return num2;
+    }
+}
+
+// Function to return the minimum of two numbers
+int findMin(int num1, int num2) {
+    if (num1 < num2) {
+        return num1;
+    } else {
+        return num2;
+    }
+}
+
+
 # Output:
+Enter two integers separated by a space: 
+87 96
+Maximum: 96
+Minimum: 87
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -137,7 +245,57 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+#include <stdio.h>
+
+// Function prototypes
+float celsiusToFahrenheit(float celsius);
+float fahrenheitToCelsius(float fahrenheit);
+
+int main() {
+    int choice;
+    float temp, converted;
+
+    printf("Temperature Converter\n");
+    printf("1. Celsius to Fahrenheit\n");
+    printf("2. Fahrenheit to Celsius\n");
+    printf("Enter your choice (1 or 2): ");
+    scanf("%d", &choice);
+
+    if (choice == 1) {
+        printf("Enter temperature in Celsius: ");
+        scanf("%f", &temp);
+        converted = celsiusToFahrenheit(temp);
+        printf("%.2f Celsius = %.2f Fahrenheit\n", temp, converted);
+    } 
+    else if (choice == 2) {
+        printf("Enter temperature in Fahrenheit: ");
+        scanf("%f", &temp);
+        converted = fahrenheitToCelsius(temp);
+        printf("%.2f Fahrenheit = %.2f Celsius\n", temp, converted);
+    } 
+    else {
+        printf("Invalid choice! Please select 1 or 2.\n");
+    }
+
+    return 0;
+}
+
+// Function to convert Celsius to Fahrenheit
+float celsiusToFahrenheit(float celsius) {
+    return (celsius * 9.0 / 5.0) + 32.0;
+}
+
+// Function to convert Fahrenheit to Celsius
+float fahrenheitToCelsius(float fahrenheit) {
+    return (fahrenheit - 32.0) * 5.0 / 9.0;
+}
 # Output:
+Temperature Converter
+1. Celsius to Fahrenheit
+2. Fahrenheit to Celsius
+Enter your choice (1 or 2): 1
+Enter temperature in Celsius: 37
+37.00 Celsius = 98.60 Fahrenheit
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -185,7 +343,73 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+#include <stdio.h>
+
+// User-defined parameterized function without return
+void spiralPrint(int rows, int cols, int arr[rows][cols]) {
+    int top = 0, bottom = rows - 1;
+    int left = 0, right = cols - 1;
+
+    while (top <= bottom && left <= right) {
+        // 1. Traverse from Left to Right along the top boundary
+        for (int i = left; i <= right; i++) {
+            printf("%d ", arr[top][i]);
+        }
+        top++;
+
+        // 2. Traverse from Top to Bottom along the right boundary
+        for (int i = top; i <= bottom; i++) {
+            printf("%d ", arr[i][right]);
+        }
+        right--;
+
+        // 3. Traverse from Right to Left along the bottom boundary (if rows remain)
+        if (top <= bottom) {
+            for (int i = right; i >= left; i--) {
+                printf("%d ", arr[bottom][i]);
+            }
+            bottom--;
+        }
+
+        // 4. Traverse from Bottom to Top along the left boundary (if columns remain)
+        if (left <= right) {
+            for (int i = bottom; i >= top; i--) {
+                printf("%d ", arr[i][left]);
+            }
+            left++;
+        }
+    }
+    printf("\n");
+}
+
+int main() {
+    int rows, cols;
+
+    printf("Enter number of rows and columns: ");
+    scanf("%d %d", &rows, &cols);
+
+    int matrix[rows][cols];
+
+    printf("Enter elements of the %dx%d matrix:\n", rows, cols);
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+
+    printf("\nSpiral Traversal: ");
+    spiralPrint(rows, cols, matrix);
+
+    return 0;
+}
+
+               
 # Output:
+Enter number of rows and columns: 3 4
+Enter elements of the 3x4 matrix:
+1  2  3  4
+5  6  7  8
+9 10 11 12
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -220,7 +444,52 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+#include <stdio.h>
+#include <ctype.h>
+#include <string.h>
+
+// User-defined parameterized function without return
+void convertFirstCLastC(char str[]) {
+    int i = 0;
+    int len = strlen(str);
+
+    for (i = 0; i < len; i++) {
+        // Check if current character is the first character of a word
+        if (i == 0 || str[i - 1] == ' ') {
+            if (isalpha(str[i])) {
+                str[i] = toupper(str[i]);
+            }
+        }
+        
+        // Check if current character is the last character of a word
+        if (i == len - 1 || str[i + 1] == ' ') {
+            if (isalpha(str[i])) {
+                str[i] = toupper(str[i]);
+            }
+        }
+    }
+    }
+
+int main() {
+    char str[100];
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+    
+    // Remove the trailing newline character added by fgets
+    str[strcspn(str, "\n")] = '\0';
+
+    // Function call
+    convertFirstCLastC(str);
+
+    printf("ConvEnter a string: hello world from c
+Converted string: HellO WorlD FroM Certed string: %s\n", str);
+
+    return 0;
+}
 # Output:
+Enter a string: hello world from c
+Converted string: HellO WorlD FroM C
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
